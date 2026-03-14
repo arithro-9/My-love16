@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Love ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* ===== 3rd Page Styles ===== */
+#page3 {
+  display: none;
+  padding-top: 50px;
+  text-align: center;
+  background: linear-gradient(135deg,#ffb3c6,#ffc0cb);
+  animation: gradientBG 20s ease infinite;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Pacifico', cursive;
+}
+
+/* Header */
+#page3-header {
+  font-size: 5rem;
+  color: #ff2e63;
+  text-shadow: 0 0 15px rgba(255,0,80,0.6);
+  margin-bottom: 10px;
+  position: relative;
+}
+#page3-subheader {
+  font-size: 1.5rem;
+  color: #ff6699;
+  margin-bottom: 30px;
+}
+#floating-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+
+.floating-item {
+  position: absolute;
+  font-size: 16px; 
+  opacity: 0.7;
+  animation: floatDown linear infinite;
+}
+
+@keyframes floatDown {
+  0% {
+    transform: translateY(-50px) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}/* ===== Quotes Box Styles ===== */
+.quotes-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 90%;
+  max-width: 600px;
+  margin: 30px auto;
+  font-family: 'Merriweather', serif; /* Formal font */
+}
+
+.quote-box {
+  background: white;
+  color: #333;
+  padding: 20px 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  text-align: left;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.quote-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.quote-caption {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: #ff3366;
+}
+
+.quote-text {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #555;
+}
+/* Floating hearts near header */
+#page3-header::before, #page3-header::after {
+  content: "💖";
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.7;
+  animation: floatHeader 6s infinite linear;
+}
+#page3-header::before { top: -20px; left: 15%; }
+#page3-header::after { top: -20px; right: 15%; }
+
+@keyframes floatHeader {
+  0% { transform: translateY(0) rotate(0deg);}
+  50% { transform: translateY(50px) rotate(20deg);}
+  100% { transform: translateY(0) rotate(0deg);}
+}
+
+/* Animated gradient background */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Love Counter */
+#counter {
+  font-size: 1.2rem;
+  color: #ff6699;
+  margin-bottom: 10px;
+  font-weight: 600;
+  text-shadow: 0 0 8px rgba(255,0,80,0.6);
+}
+#loveGoal {
+  font-size: 1rem;
+  color: #ff2e63;
+  margin-bottom: 20px;
+}
+
+/* Slideshow */
+#slideshow {
+  width: 90%;
+  max-width: 500px;
+  height: 300px;
+  margin: 20px auto;
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #000;
+}
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.slide.active { opacity: 1; transform: scale(1); }
+
+/* Gallery */
+#gallery { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin: 20px auto; width: 90%; }
+.gallery-item img { width: 120px; border-radius: 10px; cursor: pointer; transition: transform 0.3s ease; }
+.gallery-item img:hover { transform: scale(1.05); }
+
+/* Letters / Popups */
+.love-popup {
+  display: none;
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%) scale(0.7);
+  background: white; color: #ff3366;
+  padding: 25px; border-radius: 20px;
+  width: 80%; max-width: 350px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  z-index: 9999;
+  animation: popupZoom 0.4s ease forwards;
+}
+@keyframes popupZoom {
+  from { transform: translate(-50%,-50%) scale(0.5); opacity:0; }
+  to { transform: translate(-50%,-50%) scale(1); opacity:1; }
+}
+.close-popup {
+  margin-top: 15px; padding: 8px 15px; border:none; border-radius:15px;
+  background: #ff4d88; color:white; cursor:pointer;
+}
+
+/* Open When Buttons */
+.openwhen-btn {
+  display:block;
+  margin: 10px auto;
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg,#ff4d88,#ff99aa);
+  color: white; cursor: pointer;
+  transition: 0.3s;
+}
+.openwhen-btn:hover { transform: scale(1.05); }
+
+/* Floating hearts overlay */
+#hearts-container { position: fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; overflow:hidden; z-index:999; }
+.heart { position:absolute; font-size:20px; animation:fall 5s linear; }
+@keyframes fall { 0% { transform:translateY(-50px); opacity:1; } 100% { transform:translateY(110vh); opacity:0; } }
+/* ===== 3rd Page ===== */
+#page3 {
+  display: none;
+  padding-top: 50px;
+  background: linear-gradient(135deg, #ffb3c6, #ffc0cb);
+  animation: gradientBG 20s ease infinite;
+  position: relative;
+}
+/* ===== 3rd Page Header ===== */
+#page3-header {
+  text-align: center;
+  padding-top: 50px;
+  position: relative;
+}
+
+/* Main Header */
+.romantic-header {
+  font-family: 'Great Vibes', cursive;
+  font-size: 3rem;
+  background: linear-gradient(45deg, #ff6699, #ff99aa, #ffc0cb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 10px #ff99aa, 0 0 20px #ff6699;
+  display: inline-block;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* Heart Animation */
+.romantic-header .heart {
+  display: inline-block;
+  animation: beat 1s infinite;
+}
+
+/* Subtitle */
+.subtitle {
+  font-family: 'Pacifico', cursive;
+  color: #ff3366;
+  font-size: 1.4rem;
+  margin-top: 10px;
+  text-shadow: 0 0 5px #ffccd9;
+}
+
+/* Animations */
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #ff99aa, 0 0 20px #ff6699; }
+  to { text-shadow: 0 0 20px #ffccdd, 0 0 40px #ff99aa; }
+}
+
+/* Animated Gradient Background */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Floating hearts near page */
+#page3::before,
+#page3::after {
+  content: "💖";
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0.7;
+  animation: floatHeader 6s infinite linear;
+}
+#page3::before { top: 20px; left: 15%; }
+#page3::after { top: 20px; right: 15%; }
+
+@keyframes floatHeader {
+  0% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(50px) rotate(20deg); }
+  100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* Page Headings */
+#page3 h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #ff2e63;
+  text-align: center;
+}
+
+/* Counter */
+#counter {
+  font-size: 27px;
+  margin-bottom: 10px;
+  color: #ff4d6d;
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(255,0,80,0.6);
+}
+#counter::after {
+  content: " ❤️";
+  display: inline-block;
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity:1; }
+  50% { transform: scale(1.2); opacity:0.7; }
+}
+
+/* Love Goal & Goal Days */
+#loveGoal {
+  font-size: 17px;
+  color: #ff2e63;
+  margin-top: 10px;
+  text-align: center;
+}
+#goalDays {
+  font-size: 18px;
+  color: #ff6b81;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+/* Slideshow */
+#slideshow {
+  width: 90%;
+  max-width: 450px;
+  margin: 30px auto;
+  position: relative;
+  height: 350px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.slide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: black;
+  opacity: 0;
+  transition: opacity 1s ease, transform 1s ease;
+}
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Gallery */
+#gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 80%;
+  max-width: 500px;
+  margin: 30px auto;
+}
+.gallery-item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.8s ease;
+}
+.gallery-item img {
+  width: 100%;
+  border-radius: 15px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+.gallery-item img:hover {
+  transform: translateY(-5px);
+}
+
+/* Video */
+video {
+  width: 80%;
+  max-width: 500px;
+  margin: 20px auto;
+  border-radius: 15px;
+}
+
+/* Floating Hearts Animation */
+#hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 999;
+}
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: fall 5s linear;
+}
+@keyframes fall {
+  0% { transform: translateY(-50px); opacity: 1; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+/* Timeline */
+.timeline {
+  width: 85%;
+  max-width: 600px;
+  margin: 50px auto;
+  text-align: left;
+}
+.timeline h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  color: #ff2e63;
+}
+.timeline-item {
+  background: white;
+  color: #333;
+  padding: 20px;
+  margin: 20px 0;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s;
+}
+.timeline-item.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.timeline-item h3 {
+  color: #ff3366;
+  margin-bottom: 10px;
+}
+
+/* ===== 2nd Page Journey Netflix Button ===== */
+.netflix-btn {
+  padding: 14px 40px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(45deg, #ff3366, #ff6699);
+  border: none;
+  border-radius: 30px;
+  box-shadow: 0 5px 15px rgba(255,51,102,0.6);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.netflix-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(255,51,102,0.8);
+  background: linear-gradient(45deg, #ff6699, #ff99aa);
+}
+.netflix-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 10px rgba(255,51,102,0.5);
+}
+
+/* ===== Open When Letters CSS ===== */
+.openwhen-container {
+  margin-top: 30px;
+}
+.openwhen-btn {
+  display: block;
+  margin: 10px auto;
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  border-radius: 25px;
+  background: linear-gradient(45deg,#ff4d88,#ff99aa);
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.openwhen-btn:hover {
+  transform: scale(1.05);
+}
+
+/* Love Popups */
+.love-popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.7);
+  background: white;
+  color: #ff3366;
+  padding: 25px;
+  border-radius: 20px;
+  width: 80%;
+  max-width: 350px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  text-align: center;
+  z-index: 9999;
+  animation: popupZoom 0.4s ease forwards;
+}
+@keyframes popupZoom {
+  from { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
+  to { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+}
+
+/* Close Button */
+.close-popup {
+  margin-top: 15px;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 15px;
+  background: #ff4d88;
+  color: white;
+  cursor: pointer;
+}
+<style>
+/* Floating hearts near header */
+    #page3::before, #page3::after {
+      content: "💖";
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0.7;
+      animation: floatHeader 6s infinite linear;
+    }
+    #page3::before { top: 20px; left: 15%; }
+    #page3::after { top: 20px; right: 15%; }
+
+    @keyframes floatHeader {
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(50px) rotate(20deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    /* Counter pulse heart */
+    #counter::after {
+      content: " ❤️";
+      display: inline-block;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { transform: scale(1); opacity:1; }
+      50% { transform: scale(1.2); opacity:0.7; }
+    }
+
+    /* Counter quote style */
+    #counter-quote {
+      text-align: center;
+      font-size: 16px;
+      color: #ff6699;
+      margin-top: 5px;
+    }
+
+    /* Animated gradient background */
+    #page3 {
+      background: linear-gradient(135deg, #ffb3c6, #ffc0cb);
+      animation: gradientBG 20s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+  
+
+.netflix-btn {
+  padding: 14px 40px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(45deg, #ff3366, #ff6699);
+  border: none;
+  border-radius: 30px;
+  box-shadow: 0 5px 15px rgba(255, 51, 102, 0.6);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.netflix-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(255, 51, 102, 0.8);
+  background: linear-gradient(45deg, #ff6699, #ff99aa);
+}
+
+.netflix-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 10px rgba(255, 51, 102, 0.5);
+}
+/* Open When Container */
+.openwhen-container{
+  margin-top:30px;
+}
+
+/* Button Style */
+.openwhen-btn{
+  display:block;
+  margin:10px auto;
+  padding:12px 25px;
+  font-size:16px;
+  border:none;
+  border-radius:25px;
+  background:linear-gradient(45deg,#ff4d88,#ff99aa);
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.openwhen-btn:hover{
+  transform:scale(1.05);
+}
+
+/* Popup Style */
+.love-popup{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0.7);
+  background:white;
+  color:#ff3366;
+  padding:25px;
+  border-radius:20px;
+  width:80%;
+  max-width:350px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  text-align:center;
+  z-index:9999;
+
+  animation: popupZoom 0.4s ease forwards;
+}
+
+/* Zoom Animation */
+@keyframes popupZoom{
+  from{
+    transform:translate(-50%,-50%) scale(0.5);
+    opacity:0;
+  }
+  to{
+    transform:translate(-50%,-50%) scale(1);
+    opacity:1;
+  }
+}
+
+/* Close Button */
+.close-popup{
+  margin-top:15px;
+  padding:8px 15px;
+  border:none;
+  border-radius:15px;
+  background:#ff4d88;
+  color:white;
+  cursor:pointer;
+}
+/* ===== Global ===== */
+body,html{margin:0;padding:0;font-family:Arial,sans-serif;background:#ffbad4;overflow-x:hidden;color:white;text-align:center;}
+button{cursor:pointer;border:none;border-radius:10px;padding:10px 20px;font-size:1.1rem;background:#ff3366;color:white;margin-top:20px;transition:0.3s;}
+button:hover{background:#ff6699;}
+
+/* ===== 1st Page ===== */
+#passwordDiv{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#ff9eb5,#ffc0cb);display:flex;flex-direction:column;justify-content:center;align-items:center;}
+#passwordDiv input{padding:10px 15px;font-size:1.2rem;border-radius:10px;border:none;margin-top:10px;}
+#passwordDiv #wrongMsg{color:#ff2222;margin-top:15px;font-weight:bold;}
+#passwordDiv h1{font-family:'Lucida Handwriting', cursive;}
+
+/* ===== 2nd Page ===== */
+#journeyDiv {
+  display: none;
+  width: 90%;
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 50px 30px;
+  line-height: 1.8;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #ffb3c6, #ffc0cb);
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  font-family: 'Dancing Script', cursive; /* Romantic & readable */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating hearts animation */
+#journeyDiv::before, #journeyDiv::after {
+  content: '💖';
+  position: absolute;
+  font-size: 2rem;
+  top: -30px;
+  animation: floatHeart linear infinite;
+  opacity: 0.7;
+}
+
+#journeyDiv::before { left: 20%; animation-duration: 6s; }
+#journeyDiv::after { left: 70%; animation-duration: 5s; }
+
+@keyframes floatHeart {
+  0% { transform: translateY(0) rotate(0deg);}
+  50% { transform: translateY(120px) rotate(20deg);}
+  100% { transform: translateY(0) rotate(0deg);}
+}
+
+/* Headings */
+#journeyDiv h1 {
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #ff2e63;
+  text-shadow: 0 0 15px rgba(255,0,80,0.6);
+}
+
+/* Paragraphs */
+#journeyDiv p {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+/* Button Styling already Netflix style applied */
+#journeyDiv button {
+  margin-top: 30px;
+  font-family: 'cursive', cursive;
+}
+/* ===== 3rd Page ===== */
+#page3{display:none;padding-top:50px;}
+#page3 h2{font-size:2rem;margin-bottom:20px;}
+#counter{
+font-size:27px;
+margin-bottom:10px;
+color:#ff4d6d;
+font-weight:600;
+text-shadow:0 0 10px rgba(255,0,80,0.6);
+}
+
+#loveGoal{
+font-size:17px;
+color:#ff2e63;
+margin-top:10px;
+}
+
+#goalDays{
+font-size:18px;
+color:#ff6b81;
+margin-bottom:30px;
+}
+#slideshow{
+width:90%;
+max-width:450px;
+margin:30px auto;
+position:relative;
+height:350px;
+border-radius:15px;
+overflow:hidden;
+background:black;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:contain;
+background:black;
+opacity:0;
+transition:opacity 1s ease;
+}
+.slide.active{opacity:1;transform:scale(1);}
+#gallery{display:flex;flex-direction:column;gap:30px;width:80%;max-width:500px;margin:30px auto;}
+.gallery-item{opacity:0;transform:translateY(20px);transition:all 0.8s ease;}
+.gallery-item img{width:100%;border-radius:15px;transition:transform 0.3s ease;}
+.gallery-item img:hover{transform:translateY(-5px);}
+.quote{color:#ff3366;font-size:1.1rem;font-style:italic;text-align:center;margin-top:10px;}
+video{width:80%;max-width:500px;margin:20px auto;border-radius:15px;}
+#hearts-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:999;}
+.heart{position:absolute;font-size:20px;animation:fall 5s linear;}
+@keyframes fall{0%{transform:translateY(-50px);opacity:1;}100%{transform:translateY(110vh);opacity:0;}}
+/* ===== Timeline CSS ===== */
+.timeline{
+  width:85%;
+  max-width:600px;
+  margin:50px auto;
+  text-align:left;
+}
+
+.timeline h2{
+  text-align:center;
+  margin-bottom:30px;
+  color:#ff2e63;
+}
+
+.timeline-item{
+  background:white;
+  color:#333;
+  padding:20px;
+  margin:20px 0;
+  border-radius:10px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.2);
+  opacity:0;
+  transform:translateY(40px);
+  transition:0.8s;
+}
+
+.timeline-item.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.timeline-item h3{
+  color:#ff3366;
+  margin-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 1st Page: Password ===== -->
+<div id="passwordDiv">
+  <h1>I love you Aporupa 💖</h1>
+
+  <input type="password" id="passInput" placeholder="Enter Password">
+  <!-- Button add here -->
+  <button id="enterBtn" class="netflix-btn">Enter</button>
+
+
+  <div id="wrongMsg"></div>
+</div>
+<!-- ===== 2nd Page: Journey ===== -->
+<div id="journeyDiv" style="display:none;">
+  <h1>Our Journey ❤️</h1>
+  <p>We have many fights and misunderstandings, but at the end of the day we cannot live without each other.</p>
+  <p>Even during long distance, our love remains strong and pure 💕</p>
+  <p>We forgive, we understand, we love from our hearts 💖</p>
+
+  <!-- Open When Letters -->
+  <div class="openwhen-container">
+    <button class="openwhen-btn" onclick="openLetter('letter1')">💌 Open When You Miss Me</button>
+    <button class="openwhen-btn" onclick="openLetter('letter2')">💌 Open When You Are Sad</button>
+    <button class="openwhen-btn" onclick="openLetter('letter3')">💌 Open When You love me most</button>
+  </div>
+
+  <button id="nextBtn" class="netflix-btn">Next</button>
+</div>
+
+<!-- ===== Letters Popups ===== -->
+<div id="letter1" class="love-popup">
+  <p>No matter where we are, my heart always belongs to you ❤️</p>
+  <button class="close-popup" onclick="closeLetter('letter1')">Close</button>
+</div>
+
+<div id="letter2" class="love-popup">
+  <p>Whenever you feel sad, remember you are the most special person in my life 💕</p>
+  <button class="close-popup" onclick="closeLetter('letter2')">Close</button>
+</div>
+
+<div id="letter3" class="love-popup">
+  <p>I love you soooo muchhh jan🌙❤️</p>
+  <button class="close-popup" onclick="closeLetter('letter3')">Close</button>
+</div>
+
+
+<style>
+/* ===== 2nd Page: Journey ===== */
+#journeyDiv {
+  display: none;
+  width: 90%;
+  max-width: 700px;
+  margin: 50px auto;
+  padding: 50px 30px;
+  line-height: 1.8;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, #ffb3c6, #ffc0cb);
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+  font-family: 'Pacifico', cursive; /* Romantic font */
+  position: relative;
+  overflow: hidden;
+}
+
+/* Floating hearts animation */
+#journeyDiv::before,
+#journeyDiv::after {
+  content: '💖';
+  position: absolute;
+  font-size: 2rem;
+  top: -30px;
+  animation: floatHeart linear infinite;
+  opacity: 0.7;
+}
+#journeyDiv::before { left: 20%; animation-duration: 6s; }
+#journeyDiv::after { left: 70%; animation-duration: 5s; }
+
+@keyframes floatHeart {
+  0% { transform: translateY(0) rotate(0deg);}
+  50% { transform: translateY(120px) rotate(20deg);}
+  100% { transform: translateY(0) rotate(0deg);}
+}
+
+/* Headings */
+#journeyDiv h1 {
+  font-family: 'Great Vibes', cursive; /* Elegant heading */
+  font-size: 3rem;
+  margin-bottom: 30px;
+  color: #ff2e63;
+  text-shadow: 0 0 15px rgba(255,0,80,0.6);
+}
+
+/* Paragraphs */
+#journeyDiv p {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  text-shadow: 0 0 8px rgba(0,0,0,0.2);
+}
+
+/* Netflix Style Button */
+#journeyDiv .netflix-btn {
+  margin-top: 30px;
+  font-family: 'Pacifico', cursive;
+  padding: 12px 35px;
+  font-size: 1.3rem;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #ff3366, #ff6699);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(255,51,102,0.6);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#journeyDiv .netflix-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 25px rgba(255,51,102,0.8);
+  background: linear-gradient(45deg, #ff6699, #ff99aa);
+}
+
+#journeyDiv .netflix-btn:active {
+  transform: scale(0.98);
+  box-shadow: 0 4px 10px rgba(255,51,102,0.5);
+}
+</style>
+
+
+<!-- ===== 3rd Page: Moments With You ===== -->
+<div id="page3" style="display:none;">
+  <!-- Header with Floating Hearts -->
+  <h2 id="page3-header">Moments With You 💕</h2>
+  <div id="page3-subheader">Every heartbeat tells our story ❤️</div>
+
+  <!-- Love Timer / Relationship Counter -->
+  <div id="counter">0 Years 0 Months 0 Days 0 Hours 0 Minutes 0 Seconds</div>
+  <div id="loveGoal">💍 Love Goal: 60 Years Together</div>
+<!-- ===== Romantic Quotes Box ===== -->
+<div class="quotes-container">
+
+  <div class="quote-box">
+    <h4 class="quote-caption">Our First Moment</h4>
+    <p class="quote-text">Our journey started together, and every moment has been unforgettable 💖</p>
+  </div>
+
+  <div class="quote-box">
+    <h4 class="quote-caption">Long Distance</h4>
+    <p class="quote-text">Even when miles keep us apart, our hearts always stay connected ❤️</p>
+  </div>
+
+  <div class="quote-box">
+    <h4 class="quote-caption">Forgiveness & Love</h4>
+    <p class="quote-text">We forgive, we understand, we love from our hearts 💕</p>
+  </div>
+
+</div>
+
+  <!-- Slideshow -->
+  <div id="slideshow">
+    <img src="photo1.jpg" class="slide active" alt="Love photo">
+    <img src="photo2.jpg" class="slide" alt="Love photo">
+    <img src="photo3.jpg" class="slide" alt="Love photo">
+  </div>
+
+  <!-- Gallery -->
+  <div id="gallery"></div>
+
+
+
+
+  <!-- Video & Music -->
+  <video id="video" controls>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <!-- Floating Hearts Overlay -->
+  <div id="hearts-container"></div>
+</div>
+<!-- Floating Elements Container -->
+<div id="floating-container"></div>
+<script>
+  
+
+window.onload = function(){
+
+// ===== Elements =====
+const passwordDiv = document.getElementById("passwordDiv");
+const journeyDiv = document.getElementById("journeyDiv");
+const page3 = document.getElementById("page3");
+const passInput = document.getElementById("passInput");
+const wrongMsg = document.getElementById("wrongMsg");
+const nextBtn = document.getElementById("nextBtn");
+
+const gallery=document.getElementById("gallery");
+const counter=document.getElementById("counter");
+const slideshow=document.getElementById("slideshow");
+const heartsContainer=document.getElementById("hearts-container");
+const bgMusic=document.getElementById("bgMusic");
+const video=document.getElementById("video");
+const enterBtn = document.getElementById("enterBtn");
+
+function goToNextPage(){
+  if(passInput.value === "1216"){
+    passwordDiv.style.display = "none";
+    journeyDiv.style.display = "block";
+  } else {
+    wrongMsg.innerText = "ভুল পাসওয়ার্ড দিলে অরিত্র থাপ্পড় দিবে 😜";
+    passInput.value = "";
+  }
+}
+
+// Keyboard Enter
+passInput.addEventListener("keyup", function(e){
+  if(e.key === "Enter"){
+    goToNextPage();
+  }
+});
+
+// Button Click
+enterBtn.addEventListener("click", goToNextPage);
+
+
+
+// ===== Next Button =====
+nextBtn.addEventListener("click",()=>{
+journeyDiv.style.display="none";
+page3.style.display="block";
+initPage3();
+});
+
+}
+
+// ===== Images + Quotes =====
+const images=[
+"photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg",
+"photo6.jpg","photo7.jpg","photo8.jpg","photo9.jpg","photo10.jpg",
+"photo11.jpg","photo12.jpg","photo13.jpg","photo14.jpg","photo15.jpg",
+"photo16.jpg","photo17.jpg","photo18.jpg","photo19.jpg","photo20.jpg",
+"photo21.jpg"
+];
+
+const quotes=[
+"You are my today and all of my tomorrows 💖","Every moment with you is magic ✨",
+"Even our fights make our love stronger ❤️","You are the best part of my life 💕",
+"Forever isn't enough with you 💌","My heart beats for you only 💗",
+"With you, life feels like a dream 🌹","Your smile is my sunshine ☀️",
+"Together we can conquer the world 🌍","Every hug with you feels like home 🏠",
+"I fall in love with you more every day 💘","Our love story is my favorite story 📖",
+"You complete my soul 💞","Life is beautiful because of you 🌸",
+"Your love is my strength 💪","With you, even silence speaks ❤️",
+"You are my forever and always 💖","Every kiss reminds me of heaven 😘",
+"Being with you feels timeless ⏳","My heart belongs to you eternally 💌",
+"Protita jhograr por abar fire esho ✨"
+];
+
+
+// ===== Initialize Gallery =====
+function initGallery(){
+  gallery.innerHTML="";
+  images.forEach((img,idx)=>{
+    const item=document.createElement("div");
+    item.className="gallery-item";
+    const imageEl=document.createElement("img");
+    imageEl.src=img;
+    const quoteEl=document.createElement("div");
+    quoteEl.className="quote";
+    quoteEl.innerText=quotes[idx];
+    item.appendChild(imageEl);
+    item.appendChild(quoteEl);
+    gallery.appendChild(item);
+    setTimeout(()=>{item.style.opacity=1;item.style.transform="translateY(0)";}, idx*400);
+  });
+}
+
+// ===== Relationship Counter =====
+function startCounter(){
+
+const startDate = new Date("2025-03-16T18:33:00");
+
+setInterval(()=>{
+
+const now = new Date();
+
+let diff = now - startDate;
+
+let seconds = Math.floor(diff/1000);
+let minutes = Math.floor(seconds/60);
+let hours = Math.floor(minutes/60);
+let days = Math.floor(hours/24);
+
+
+hours = hours % 24;
+minutes = minutes % 60;
+seconds = seconds % 60;
+
+counter.innerText =
+
+days+" Days "+
+hours+" Hours "+
+minutes+" Minutes "+
+seconds+" Seconds ";
+
+},1000);
+
+}
+
+// ===== Floating Hearts =====
+function initHearts(){
+  setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.style.left=Math.random()*100+"%";
+    heart.style.fontSize=(10+Math.random()*20)+"px";
+    heart.innerText="❤️";
+    heartsContainer.appendChild(heart);
+    setTimeout(()=>heartsContainer.removeChild(heart),5000);
+  },200);
+}
+
+// ===== Music + Video Sync =====
+function startMusic(){
+  bgMusic.play();
+  document.addEventListener("visibilitychange",()=>{document.hidden?bgMusic.pause():bgMusic.play();});
+  window.addEventListener("beforeunload",()=>bgMusic.pause());
+  video.addEventListener("play",()=>bgMusic.pause());
+  video.addEventListener("pause",()=>bgMusic.play());
+}
+
+// ===== Cinematic Slideshow =====
+function initSlideshow(){
+  slideshow.innerHTML="";
+  images.forEach((img)=>{
+    const slide=document.createElement("img");
+    slide.src=img;
+    slide.className="slide";
+    slideshow.appendChild(slide);
+  });
+  let idx=0;
+  const slides=document.querySelectorAll(".slide");
+  slides[idx].classList.add("active");
+  setInterval(()=>{
+    slides[idx].classList.remove("active");
+    idx=(idx+1)%slides.length;
+    slides[idx].classList.add("active");
+  },4000);
+}
+
+// ===== Initialize 3rd Page =====
+const timelineItems=document.querySelectorAll(".timeline-item");
+
+function showTimeline(){
+
+const trigger=window.innerHeight*0.85;
+
+timelineItems.forEach(item=>{
+
+const top=item.getBoundingClientRect().top;
+
+if(top<trigger){
+
+item.classList.add("show");
+
+}
+
+})
+
+}
+
+window.addEventListener("scroll",showTimeline);
+function initPage3(){
+  initGallery();
+  startCounter();
+  initHearts();
+  startMusic();
+  initSlideshow();
+}
+
+function openLetter(id){
+document.getElementById(id).style.display="block";
+}
+
+function closeLetter(id){
+document.getElementById(id).style.display="none";
+}
+
+</script>
+<script>
+  // ===== Timeline Animation =====
+  const timelineItems = document.querySelectorAll(".timeline-item");
+  function showTimeline() {
+    const trigger = window.innerHeight * 0.85;
+    timelineItems.forEach(item => {
+      const top = item.getBoundingClientRect().top;
+      if(top < trigger) item.classList.add("show");
+    });
+  }
+  window.addEventListener("scroll", showTimeline);
+
+  // ===== Slideshow =====
+  let currentSlide = 0;
+  const slides = document.querySelectorAll("#slideshow .slide");
+  setInterval(() => {
+    if(slides.length===0) return;
+    slides[currentSlide].classList.remove("active");
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add("active");
+  }, 4000);
+
+  // ===== Floating Hearts =====
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (10 + Math.random()*20) + "px";
+    heart.style.animationDuration = (4 + Math.random()*3) + "s";
+    heart.textContent = "💖";
+    document.getElementById("hearts-container").appendChild(heart);
+    setTimeout(()=>heart.remove(),7000);
+  }
+  setInterval(createHeart,300);
+
+  // ===== Relationship Counter =====
+  function startCounter(date){
+    const counter = document.getElementById("counter");
+    setInterval(()=>{
+      const now = new Date();
+      const diff = now - new Date(date);
+
+      const years = Math.floor(diff / (1000*60*60*24*365));
+      const months = Math.floor(diff / (1000*60*60*24*30)) % 12;
+      const days = Math.floor(diff / (1000*60*60*24)) % 30;
+      const hours = Math.floor(diff/(1000*60*60)) % 24;
+      const minutes = Math.floor(diff/(1000*60)) % 60;
+      const seconds = Math.floor(diff/1000) % 60;
+
+      counter.textContent = `${years} Years ${months} Months ${days} Days ${hours} Hours ${minutes} Minutes ${seconds} Seconds`;
+    },1000);
+  }
+  startCounter("2025-03-16T18:33:00");
+</script>
+</body>
+</html>
